@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f5">
+  <title>NIHSS 病灶定位示範</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <span class="brand">NIHSS × MRI</span>
+      <span class="environment"><span></span>模擬結果 · 僅供展示</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="heading">
+      <h1>腦部病灶定位</h1>
+      <p>依 NIHSS 分數模擬病灶分布，與同一切面的 MRI 對照。</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <header class="panel-head">
+          <h2 id="input-heading">影像與 NIHSS 分數</h2>
+          <button id="reset" class="text-button" type="button" disabled>Reset</button>
+        </header>
+        <div class="scan">
+          <canvas id="thumbnail" aria-label="底圖軸位預覽" role="img"></canvas>
+          <div>
+            <label for="background">MRI 影像</label>
+            <select id="background" disabled>
+              <option value="mri">範例影像</option>
+              <option value="voxels">標準腦圖</option>
+            </select>
+          </div>
+          <input id="mri-file" type="file" accept=".nii,.nii.gz" hidden>
+          <button id="upload" type="button" class="text-button" disabled>上傳 MRI</button>
+        </div>
+        <p id="scan-status" role="status">支援 .nii 和 .nii.gz，影像只在本機處理。</p>
+        <form id="scores-form">
+          <fieldset id="score-fields" aria-label="NIHSS 分數"></fieldset>
+          <div class="input-footer">
+            <div class="total">已填項目總分 <output id="total" for="score-fields">0</output><span> / 42</span></div>
+            <button id="run" class="primary" type="submit" disabled>執行模擬</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-heading" aria-busy="false">
+        <header class="panel-head result-head">
+          <h2 id="result-heading">定位結果</h2>
+          <button id="focus" type="button" class="text-button" disabled>重設切面</button>
+        </header>
+        <div class="viewer">
+          <div class="viewer-toolbar" role="group" aria-label="比較定位方式">
+            <button type="button" data-layer="anatomy" aria-pressed="false">神經解剖定位</button>
+            <button type="button" data-layer="data" aria-pressed="false">資料驅動預測</button>
+            <button type="button" data-layer="fusion" aria-pressed="true">融合預測</button>
+          </div>
+          <div id="controls" class="slices"></div>
+          <h3 id="source-title">MRI 原圖</h3>
+          <div id="originals" class="slices"></div>
+          <h3>定位疊圖</h3>
+          <div id="slices" class="slices"></div>
+          <div class="viewer-tools">
+            <span id="heat-key">相對定位分數　低 <i></i> 高</span>
+            <span id="anatomy-key" hidden><i></i> 神經解剖候選範圍</span>
+            <label>疊圖透明度 <input type="range" id="transparency" min="0" max="100" value="50">
+              <output id="percent" for="transparency">50%</output>
+            </label>
+          </div>
+        </div>
+        <div class="result-row">
+          <p id="description"></p>
+          <button id="download" type="button" class="file-button" disabled>下載結果</button>
+        </div>
+        <p id="status" class="status" role="status">正在載入影像…</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
